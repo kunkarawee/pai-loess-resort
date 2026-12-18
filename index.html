@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pai Loess Resort ปาย | เปรียบเทียบราคาห้องพัก Agoda & Booking.com</title>
+<meta name="description" content="Pai Loess Resort ริมแม่น้ำปาย เดินถึงถนนคนเดินปาย ดูห้องพัก รูป ราคา Agoda และ Booking.com แล้วกดจองได้ทันที พร้อมพิกัด GPS">
+<meta property="og:title" content="Pai Loess Resort — ห้องพักริมน้ำปาย">
+<meta property="og:description" content="เทียบราคา Agoda vs Booking.com แล้วจองได้เลย พร้อมแผนที่นำทาง">
+<meta property="og:image" content="https://cf.bstatic.com/xdata/images/hotel/max1024x768/43969860.jpg?k=4ad9363414e5562b739d408aa4f701a331465a38476fb1ce6c466f7185635817&o=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2a24; --muted:#5d6b62; --line:#e3e0d6; --paper:#f7f4ec; --card:#fffdf8;
+  --forest:#2f4a3a; --moss:#5c7a4f; --clay:#b8673f; --sand:#efe7d6;
+  --agoda:#5542f6; --booking:#003b95;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.serif{font-family:Fraunces,Georgia,serif}
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:rgba(247,244,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:20px;letter-spacing:.2px;text-decoration:none}
+.brand small{font-family:"IBM Plex Sans Thai";font-weight:500;font-size:12px;color:var(--moss);margin-left:6px}
+nav ul{display:flex;gap:22px;list-style:none;font-size:15px}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.navcta{background:var(--forest);color:#fff!important;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+@media(max-width:760px){nav ul{display:none}}
+/* hero */
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,18,.15) 20%,rgba(15,25,18,.78) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:56px;width:100%}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(40px,7vw,78px);line-height:1.02;font-weight:700;margin-bottom:14px}
+.hero p.lead{font-size:clamp(17px,2.2vw,21px);max-width:620px;opacity:.95}
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.badge{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:8px 14px 8px 8px;text-decoration:none}
+.badge b.score{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:#fff;font-size:16px}
+.badge.ag b.score{background:var(--agoda)} .badge.bk b.score{background:var(--booking)}
+.badge span{font-size:13px;line-height:1.3} .badge span strong{display:block;font-size:14px}
+/* search bar */
+.search{position:relative;z-index:5;margin-top:-38px}
+.search form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 40px -20px rgba(31,42,36,.35);display:grid;grid-template-columns:1fr 1fr .7fr auto;gap:0;overflow:hidden}
+.search label{display:block;padding:14px 18px;border-right:1px solid var(--line)}
+.search label span{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.search input,.search select{border:0;background:transparent;font:inherit;font-size:16px;font-weight:600;color:var(--ink);width:100%;outline:none;padding-top:2px}
+.search .nights{display:flex;align-items:center;padding:0 22px;background:var(--sand);font-weight:600;font-size:15px;white-space:nowrap}
+@media(max-width:760px){.search form{grid-template-columns:1fr 1fr}.search label:nth-child(2){border-right:0}.search label:nth-child(3){border-top:1px solid var(--line)}.search .nights{border-top:1px solid var(--line);justify-content:center}}
+.search .hint{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+section{padding:84px 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px;flex-wrap:wrap}
+.sec-head h2{font-family:Fraunces,serif;font-size:clamp(30px,4vw,44px);line-height:1.1}
+.sec-head p{color:var(--muted);max-width:520px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);font-weight:600;margin-bottom:8px}
+/* rooms */
+.room{display:grid;grid-template-columns:1.15fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:30px}
+@media(max-width:900px){.room{grid-template-columns:1fr}}
+.gal{position:relative;background:#ddd;min-height:360px}
+.gal .main{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.gal .prev{left:14px}.gal .next{right:14px}
+.gal .count{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px}
+.thumbs{position:absolute;left:14px;bottom:14px;display:flex;gap:6px;max-width:calc(100% - 100px);overflow:auto;scrollbar-width:none}
+.thumbs img{width:54px;height:40px;object-fit:cover;border-radius:6px;border:2px solid transparent;cursor:pointer;opacity:.8;flex:none}
+.thumbs img.on{border-color:#fff;opacity:1}
+.rinfo{padding:30px 30px 28px;display:flex;flex-direction:column}
+.rinfo h3{font-family:Fraunces,serif;font-size:32px;line-height:1.1;margin-bottom:6px}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.specs span{font-size:13px;background:var(--sand);padding:4px 11px;border-radius:999px;font-weight:500}
+.rinfo p.desc{color:var(--muted);font-size:15px;margin-bottom:16px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14px;margin-bottom:22px}
+.feat li{list-style:none;padding-left:22px;position:relative}
+.feat li::before{content:"✓";position:absolute;left:0;color:var(--moss);font-weight:700}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
+@media(max-width:480px){.compare{grid-template-columns:1fr}}
+.ota{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px 16px;position:relative;display:flex;flex-direction:column}
+.ota.best{border-color:var(--moss);background:#f3f7ef}
+.ota .tag{position:absolute;top:-11px;right:12px;background:var(--moss);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.03em}
+.ota .logo{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px}
+.ota .logo i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ota.ag .logo i{background:var(--agoda)} .ota.bk .logo i{background:var(--booking)}
+.ota .price{font-size:28px;font-weight:700;margin:6px 0 0;line-height:1.1}
+.ota .price small{font-size:13px;font-weight:500;color:var(--muted)}
+.ota .note{font-size:12.5px;color:var(--muted);margin:4px 0 12px;min-height:38px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:11px 14px;border-radius:12px;color:#fff;margin-top:auto;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn.ag{background:var(--agoda)} .btn.bk{background:var(--booking)}
+.asof{font-size:12.5px;color:var(--muted);margin-top:14px}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.why{grid-template-columns:1fr 1fr}}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.why b{display:block;font-size:17px;margin:8px 0 4px}
+.why p{font-size:14px;color:var(--muted)}
+.why .ic{font-size:26px}
+/* gallery */
+.grid{columns:4 220px;column-gap:12px}
+.grid img{width:100%;margin-bottom:12px;border-radius:12px;cursor:zoom-in;break-inside:avoid;background:#ddd}
+/* map */
+.mapbox{display:grid;grid-template-columns:1.4fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+@media(max-width:900px){.mapbox{grid-template-columns:1fr}}
+.mapbox iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+.mapinfo{padding:30px}
+.mapinfo h3{font-family:Fraunces,serif;font-size:28px;margin-bottom:6px}
+.addr{color:var(--muted);font-size:15px;margin-bottom:18px}
+.gps{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--sand);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-family:ui-monospace,Menlo,monospace;font-size:15px}
+.gps button{font:inherit;font-family:"IBM Plex Sans Thai";font-size:13px;font-weight:600;border:0;background:var(--forest);color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer}
+.navbtns{display:grid;gap:10px;margin-bottom:22px}
+.navbtns a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;padding:12px;border-radius:12px;border:1.5px solid var(--forest);color:var(--forest)}
+.navbtns a.primary{background:var(--forest);color:#fff}
+.dist li{list-style:none;display:flex;justify-content:space-between;font-size:14.5px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.dist li span:last-child{color:var(--muted)}
+.warn{font-size:13.5px;background:#fff4e8;border:1px solid #f1d3b5;color:#7a4320;border-radius:12px;padding:10px 12px;margin-top:16px}
+/* info */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.info{grid-template-columns:1fr}}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.info h4{font-size:16px;margin-bottom:10px}
+.info li{list-style:none;font-size:14.5px;padding:4px 0;color:var(--muted)}
+.info li b{color:var(--ink);font-weight:600}
+footer{margin-top:90px;background:var(--forest);color:#dfe7df;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font-family:Fraunces,serif;font-size:20px;color:#fff}
+/* mobile sticky book bar */
+.mbar{display:none}
+@media(max-width:760px){.mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,253,248,.97);border-top:1px solid var(--line);z-index:50}
+.mbar .btn{margin:0;padding:12px 8px;font-size:14px} body{padding-bottom:76px}}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,14,12,.94);z-index:100;display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:84vh;border-radius:8px}
+.lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;width:50px;height:50px;border-radius:50%;font-size:24px;cursor:pointer}
+.lb .x{top:18px;right:18px}.lb .l{left:18px;top:50%}.lb .r{right:18px;top:50%}
+.lb .c{position:absolute;bottom:22px;color:#cfd8d0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;z-index:120;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">Pai Loess <small>RESORT · ปาย</small></a>
+  <ul>
+    <li><a href="#rooms">ห้องพัก</a></li>
+    <li><a href="#gallery">รูปภาพ</a></li>
+    <li><a href="#location">แผนที่ / GPS</a></li>
+    <li><a href="#info">ข้อมูลการเข้าพัก</a></li>
+  </ul>
+  <a class="navcta" href="#rooms">เช็กราคา</a>
+</div></nav>
+<header class="hero" id="top">
+  <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/43969860.jpg?k=4ad9363414e5562b739d408aa4f701a331465a38476fb1ce6c466f7185635817&o=" alt="Pai Loess Resort บังกะโลกลางสวน ริมแม่น้ำปาย">
+  <div class="wrap">
+    <span class="eyebrow">ริมแม่น้ำปาย · เดินถึงถนนคนเดิน</span>
+    <h1>Pai Loess<br>Resort</h1>
+    <p class="lead">บังกะโลส่วนตัวกลางสวน วิวภูเขา ข้ามสะพานไม้ไผ่ก็ถึงใจกลางเมืองปาย อาหารเช้ารวมในราคา เทียบราคา Agoda กับ Booking.com แล้วจองช่องทางที่คุ้มที่สุดได้ในคลิกเดียว</p>
+    <div class="badges">
+      <a class="badge ag" data-ota="agoda" target="_blank" rel="noopener"><b class="score">8.8</b><span><strong>Agoda · ดีเยี่ยม</strong>843 รีวิว</span></a>
+      <a class="badge bk" data-ota="booking" target="_blank" rel="noopener"><b class="score">8.5</b><span><strong>Booking.com · ดีมาก</strong>391 รีวิว · ทำเล 9.5</span></a>
+    </div>
+  </div>
+</header>
+<div class="wrap search">
+  <form onsubmit="return false">
+    <label><span>เช็กอิน</span><input type="date" id="ci"></label>
+    <label><span>เช็กเอาต์</span><input type="date" id="co"></label>
+    <label><span>ผู้เข้าพัก</span><select id="ad"><option value="1">1 ผู้ใหญ่</option><option value="2" selected>2 ผู้ใหญ่</option></select></label>
+    <div class="nights" id="nights">1 คืน</div>
+  </form>
+  <p class="hint">เลือกวันที่ แล้วทุกปุ่ม “จอง” จะพาไปหน้าห้องพักของ Pai Loess บน Agoda / Booking.com ตามวันที่คุณเลือกทันที</p>
+</div>
+<section id="rooms"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="kicker">Rooms</div><h2>เลือกห้องพัก</h2></div>
+    <p>ทั้งรีสอร์ตมี 2 แบบห้อง เป็นบังกะโลแยกหลังทั้งหมด ขนาด 20 ตร.ม. เตียงควีน 1 เตียง รองรับ 2 ท่าน</p>
+  </div>
+  <div id="roomList"></div>
+  <p class="asof">* ราคาอ้างอิงที่เก็บจาก Agoda และ Booking.com เมื่อ 18 ธ.ค. 2026 สำหรับคืน 12–13 ม.ค. 2027 · 2 ผู้ใหญ่ · ราคาจริงเปลี่ยนตามวันและโปรโมชั่น กดปุ่มจองเพื่อดูราคาสดตามวันที่คุณเลือก · Agoda แสดงราคาก่อนภาษีและค่าธรรมเนียม</p>
+</div></section>
+<section><div class="wrap">
+  <div class="sec-head"><div><div class="kicker">Why stay</div><h2>ทำไมแขกถึงชอบที่นี่</h2></div></div>
+  <div class="why">
+    <div><span class="ic">📍</span><b>ทำเลใจกลางปาย</b><p>ห่างถนนคนเดินปายราว 50 เมตร ข้ามสะพานไม้ไผ่ก็ถึงร้านอาหาร คาเฟ่ ตลาดกลางคืน</p></div>
+    <div><span class="ic">🌿</span><b>บังกะโลส่วนตัว</b><p>แยกหลัง มีระเบียง วิวภูเขา/แม่น้ำ เงียบ สงบ เหมาะกับคู่รัก</p></div>
+    <div><span class="ic">☕</span><b>อาหารเช้ารวม</b><p>แขกรีวิวว่าเรียบง่ายแต่อร่อย ขนมปังปิ้ง แยม เครื่องดื่ม</p></div>
+    <div><span class="ic">🤝</span><b>เจ้าของใส่ใจ</b><p>คะแนนบริการ 9.4 บน Agoda · ฟรี Wi-Fi · ที่จอดรถฟรี · ฟรอนต์ 24 ชม.</p></div>
+  </div>
+</div></section>
+<section id="gallery"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker">Gallery</div><h2>บรรยากาศรีสอร์ต</h2></div><p>รูปจากหน้า Pai Loess Resort บน Booking.com และ Agoda กดที่รูปเพื่อดูขนาดใหญ่</p></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+<section id="location"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker">Location · GPS</div><h2>เดินทางมาที่พัก</h2></div><p>กดนำทางด้วย Google Maps ได้ทันที หรือคัดลอกพิกัด GPS ไปใส่แอปที่ใช้อยู่</p></div>
+  <div class="mapbox">
+    <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=19.359928,98.445125&z=16&hl=th&output=embed" title="แผนที่ Pai Loess Resort"></iframe>
+    <div class="mapinfo">
+      <h3>Pai Loess Resort</h3>
+      <p class="addr">281 หมู่ 1 ต.แม่ฮี้ อ.ปาย จ.แม่ฮ่องสอน 58130<br>(ฝั่ง Pai Riverside)</p>
+      <div class="gps"><span id="gpsTxt">19.359928, 98.445125</span><button type="button" id="copyGps">คัดลอก GPS</button></div>
+      <div class="navbtns">
+        <a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=19.359928,98.445125&travelmode=driving">🧭 นำทางด้วย Google Maps</a>
+        <a target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=19.359928,98.445125&q=Pai%20Loess%20Resort">🍎 เปิดใน Apple Maps</a>
+      </div>
+      <ul class="dist">
+        <li><span>ถนนคนเดินปาย</span><span>~50 ม. (เดิน 1–2 นาที)</span></li>
+        <li><span>แม่น้ำปาย</span><span>เดิน 1 นาที</span></li>
+        <li><span>วัดกลาง / ตลาดกลางคืน</span><span>เดิน ~5 นาที</span></li>
+        <li><span>สนามบินปาย</span><span>ขับรถ ~10 นาที</span></li>
+        <li><span>วัดแม่เย็น / พระใหญ่ปาย</span><span>ขับรถ ~10 นาที</span></li>
+      </ul>
+      <div class="warn">⚠️ Deluxe Bungalow กับ Superior Bungalow อยู่คนละโซน ห่างกันประมาณ 250 เมตร เช็กอินที่จุดหลักตามพิกัดนี้ก่อน แล้วพนักงานจะพาไปที่บังกะโล</div>
+    </div>
+  </div>
+</div></section>
+<section id="info"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker">Good to know</div><h2>ข้อมูลการเข้าพัก</h2></div></div>
+  <div class="info">
+    <div><h4>🕑 เวลาเข้า-ออก</h4><ul><li><b>เช็กอิน</b> 14:00–21:30</li><li><b>เช็กเอาต์</b> 07:00–11:00</li><li>ฝากกระเป๋าได้</li><li>Express check-in/out</li></ul></div>
+    <div><h4>🛎️ สิ่งอำนวยความสะดวก</h4><ul><li>Wi-Fi ฟรี · ที่จอดรถฟรี</li><li>แอร์ · ระเบียง · ทีวี</li><li>ร้านอาหาร · ครัวรวม</li><li>ฟรอนต์ 24 ชั่วโมง · สวน</li></ul></div>
+    <div><h4>📋 นโยบาย</h4><ul><li>ห้องปลอดบุหรี่ทั้งหมด</li><li>ไม่อนุญาตสัตว์เลี้ยง</li><li>ไม่มีเตียงเสริม/เปลเด็ก</li><li>เงื่อนไขยกเลิกขึ้นกับแพลตฟอร์มและเรตที่เลือก</li></ul></div>
+  </div>
+</div></section>
+<footer><div class="wrap">
+  <div><b>Pai Loess Resort</b><br>281 หมู่ 1 ต.แม่ฮี้ อ.ปาย จ.แม่ฮ่องสอน 58130</div>
+  <div>จองผ่าน <a data-ota="agoda" target="_blank" rel="noopener">Agoda</a> · <a data-ota="booking" target="_blank" rel="noopener">Booking.com</a><br>GPS 19.359928, 98.445125</div>
+</div></footer>
+<div class="mbar">
+  <a class="btn ag" data-ota="agoda" target="_blank" rel="noopener">จองผ่าน Agoda</a>
+  <a class="btn bk" data-ota="booking" target="_blank" rel="noopener">จองผ่าน Booking</a>
+</div>
+<div class="lb" id="lb"><button class="x" aria-label="ปิด">×</button><button class="l" aria-label="ก่อนหน้า">‹</button><img alt=""><button class="r" aria-label="ถัดไป">›</button><div class="c"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const PHOTOS = (function(raw){const B=(sz,v)=>{if(v.startsWith("http"))return sz==="t"?v.replace("1024x768","512x384"):v;const[i,k]=v.split("|");return `https://cf.bstatic.com/xdata/images/hotel/${sz==="t"?"max500":"max1024x768"}/${i}.jpg?k=${k}&o=`};const o={};for(const key in raw)o[key]=raw[key].map(v=>({full:B("f",v),thumb:B("t",v)}));return o})({"deluxe":["43969860|4ad9363414e5562b739d408aa4f701a331465a38476fb1ce6c466f7185635817","232215595|d26a40c86e758010493bed96c9f574ca1bfa69d5770c4e95d63c3a2439dee7df","232215609|5081272e626db1004c4cf80f75e2e1da2c2f21f76141d3c903dfa7ea97f7d13c","232215624|30bfc015140dc4a3d9e76060e429b52333d2b934d0e6af97e1788796baf09db0","232215635|cbf86c68643cd43dcb82a53b9232df0cb2486adda55b5d8f129da8ba6a109811","232218662|0580cec95314b92ac423913969db3190b6e133999f51aa9fae7fa2462c4c1a34"],"superior":["232216579|41154fa229bb74301216ec2ee1bb2b274423b53c59310bfd48b01058b57cb0ff","232216430|db4c463d1846b02269fd66be7d3fafa8e2659a9cdae33c2b284cddf3254b4470","232216440|6e8a8739f0c2cd2307b2b09ea8665620b73fe0c9711fff1f8463d252e76d36e1","232216456|0e5975fcc3051465127df1062e8d50dbcafd4bca292f09a84cd344d17abede78","232216463|61612a606af8c3e23069d0e746188f612d0d855459d6a49d9a62abf7c0894b5d","232216480|8148a103fadea2a145f52a5d88cc1653a2e10ecf5d9b2ef7164dca470dae3881","232216499|340d4599d45122781560ef0a5efcce971f19d89688afc3ea43f8b89809d3f086","232216510|e7f466f9e28aa0a316d6a9bff6c3b10365fe3e640176ee14b204e836a8489c58","232216525|b0afc60f9d1269f62de395e38552031a1136692587f712514958c9ad2cb22841","232216541|f578034d43f6ecddfc90be335dcea6b13ec4222f7bfdb02ed837d45e16c12e2e","232216566|eccdaf286df121d9664232430a03f71e4ef1d9839a16f6b2991037628249fa19","232218778|e04afc60033fb5b52ddbfff35154b362e9aecac36e412648587cb075a8a53496"],"general":["232219037|561292473c168fcd3d4c04312a320bed9e78b8d6ede39a726912122d4786ec0b","232219034|fa9cbc4cb533bef737721933163e4c1a6b1e78cdd1977b6b6fa80ca7369fdd2e","232219032|36e8a80d2c1ceda112d3b2e498b997b7dbe316ba19bcadbb9337d235589ba986","232219029|2b5da8ba054e11c0fd0d319d6d08ff74cbdf6eca0a091422fb50fa4c772fa5c7","232219027|5500391b6a9350d077b6bc6f697fbf2e9b1c60f964c39c48ea023abe24f34e00","232219022|476bb32ac1544fdb08557afd08f4474a91292a06f5b713146764a41058040eac","232219013|6a3f3c231324ae9192d21a1b4f46ef9767d7eb7bab1f919a515eafbcfb22037f","232219010|21615cc7fe741ddd9b44df87798c0356ebdf4ba3e026cb91cc0bce091b697dc1","232219009|439faa9af07cf12b2d15d2eab5bdb3ee018dea71b2195f26703179cd9cbd4a9c","232219005|68a7ee1f76fe4d8039855d24fa04d31333cd2e774c3f62a0909f178f5eede517","232219002|4e5e270b66f82378898f7aac048dcef9526a4b2b15b06cd74652fe4fcae63f3c","232219001|ccfc8ff92cfc50a1958246081c4f7f2fc8a6d07fb7491ed30219481e65b9ee03","232218999|d75322b512d2e10844828dc99a4450f5191eb274fa18bab0688e25d806ebb6a9","232218998|80a935347c57c4e8876fd4d8c10d583d0a6127ae2a799d66c5e667bdf84ddcac","232218997|5aae86c9caafd9b4ca893ac4217da49110cedee6dfba96bf12e4da9cf8ee5cf3","232218996|baaebf40588f99244bef8f9995ff50e57ee482d45ef3c1713f71b8860149eb25","232218994|833e66bec44b57af29c9104f10f3b284661c4ca3f509b628f740e19646f6e539","232218992|a21ee7b54d4f42221a8c9db792dc941392540db1e46507973bd1bd5246081c6d","232218991|bf6f4c6a663758aa54743e810bfad982f60574503dea0752632035295a56c1cb","232218989|f70170eb55c5d9197c51a6942af168497f791f96bbf88f6b290916f34e57ffbd","232218988|e07b636bac9dd345ccf6ef6bab8b5b93bfcb0beb2ce7c7cfb6618ab7ce66f337","232218987|a72df70e35d1da7aff247949bbecd58b0fbe5e64414d4013380eeabf4d4b094e","232218986|0babf20cce24e54abc20a9fe8f0a0a406e7533c76128d2057c006203405aac6b","232218983|6a83ad38d7878269224a0c206aad38146abdbf7466c4b5992b727c27b0936ad3","232218980|669b1ea1f5bbb736b5dc03ea5a1bf7683eed284b1ca530ea3fd1f53744dc20ed","232218978|09ac6408f474b0ec6ee6211d76d215b3d04f3113d4ad6235f83149efd930540d","232218976|a2e6c2e1162facda9e99cd55fd8d2efa2d459a3fb5bfb751cd5ebfddd1bd517e","https://pix8.agoda.net/hotelImages/565187/0/461daa5e8d6b8ed8fc1b009994076b26.jpeg?ce=3&s=1024x768","https://pix8.agoda.net/hotelImages/565187/-1/78db261ff57990de5c11c4e2b81c5b36.jpg?ce=0&s=1024x768","https://pix8.agoda.net/hotelImages/565187/-1/7c16613e2ece4263194624cf98180720.jpg?ce=0&s=1024x768"]});
+const HOTEL = {
+  agoda:   "https://www.agoda.com/pai-loess-resort/hotel/pai-th.html",
+  booking: "https://www.booking.com/hotel/th/pai-loess.html"
+};
+const ROOMS = [
+  {
+    key:"deluxe", name:"Deluxe Bungalow", bookingRoomId:"58182901",
+    specs:["20 ตร.ม.","เตียงควีน 1 เตียง","สูงสุด 2 ผู้ใหญ่","วิวภูเขา","ระเบียงส่วนตัว"],
+    desc:"บังกะโลส่วนตัวกลางสวน วิวภูเขา ราคาคุ้มที่สุดของรีสอร์ต เหมาะกับคนที่อยากได้ทำเลเดินเที่ยวถนนคนเดินแบบประหยัด",
+    feat:["แอร์","Wi-Fi ฟรี","ฝักบัวน้ำอุ่น","ตู้เย็นเล็ก","น้ำดื่มฟรี","เคเบิลทีวี","ปลอดบุหรี่","ระเบียง"],
+    agoda:  {price:1140, note:"รวมอาหารเช้า · ยกเลิกฟรี · จ่ายทีหลัง (ก่อนภาษี/ค่าธรรมเนียม)"},
+    booking:{price:1335, note:"ชำระล่วงหน้า"}
+  },
+  {
+    key:"superior", name:"Superior Bungalow", bookingRoomId:"58182902",
+    specs:["20 ตร.ม.","เตียงควีน 1 เตียง","สูงสุด 2 ผู้ใหญ่","วิวแม่น้ำ/ภูเขา","บังกะโลทั้งหลัง"],
+    desc:"บังกะโลทั้งหลังติดฝั่งแม่น้ำปาย คะแนนห้อง 9.1 บน Agoda และได้ป้าย Preferred by Couples",
+    feat:["แอร์","Wi-Fi ฟรี","ห้องน้ำส่วนตัว","ฝักบัว","น้ำดื่มฟรี","ทีวี","ปลอดบุหรี่","ระเบียง"],
+    agoda:  {price:1343, note:"รวมอาหารเช้า · ยกเลิกฟรี · จ่ายทีหลัง (ก่อนภาษี/ค่าธรรมเนียม)"},
+    booking:{price:1600, note:"รวมอาหารเช้า"}
+  }
+];
+const $ = s => document.querySelector(s);
+const fmt = n => "฿" + n.toLocaleString("en-US");
+const iso = d => d.toISOString().slice(0,10);
+/* ---------- dates & deep links ---------- */
+const ci=$("#ci"), co=$("#co"), ad=$("#ad");
+(function initDates(){
+  const t=new Date(); t.setHours(12,0,0,0);
+  const a=new Date(t); a.setDate(a.getDate()+1);
+  const b=new Date(a); b.setDate(b.getDate()+1);
+  ci.min=iso(t); ci.value=iso(a); co.value=iso(b); co.min=iso(b);
+})();
+function nights(){ return Math.max(1, Math.round((new Date(co.value)-new Date(ci.value))/864e5)); }
+function link(ota, roomId){
+  const n=nights(), a=ad.value;
+  if(ota==="agoda") return `${HOTEL.agoda}?checkIn=${ci.value}&los=${n}&adults=${a}&rooms=1&children=0&currencyCode=THB`;
+  return `${HOTEL.booking}?checkin=${ci.value}&checkout=${co.value}&group_adults=${a}&group_children=0&no_rooms=1&selected_currency=THB${roomId?"#RD"+roomId:""}`;
+}
+function refreshLinks(){
+  if(new Date(co.value)<=new Date(ci.value)){ const d=new Date(ci.value); d.setDate(d.getDate()+1); co.value=iso(d); }
+  const nd=new Date(ci.value); nd.setDate(nd.getDate()+1); co.min=iso(nd);
+  $("#nights").textContent = nights()+" คืน";
+  document.querySelectorAll("[data-ota]").forEach(el=>{ el.href = link(el.dataset.ota, el.dataset.room); });
+}
+[ci,co,ad].forEach(el=>el.addEventListener("change",refreshLinks));
+/* ---------- rooms ---------- */
+function roomHTML(r){
+  const best = r.agoda.price <= r.booking.price ? "agoda" : "booking";
+  const imgs = PHOTOS[r.key];
+  return `<article class="room" id="room-${r.key}">
+    <div class="gal" data-set="${r.key}" data-i="0">
+      <img class="main" src="${imgs[0].full}" alt="${r.name} Pai Loess Resort" loading="lazy">
+      <button class="nav prev" aria-label="รูปก่อนหน้า">‹</button><button class="nav next" aria-label="รูปถัดไป">›</button>
+      <div class="thumbs">${imgs.map((p,i)=>`<img src="${p.thumb}" data-i="${i}" class="${i?"":"on"}" alt="" loading="lazy">`).join("")}</div>
+      <div class="count">1 / ${imgs.length}</div>
+    </div>
+    <div class="rinfo">
+      <h3>${r.name}</h3>
+      <div class="specs">${r.specs.map(s=>`<span>${s}</span>`).join("")}</div>
+      <p class="desc">${r.desc}</p>
+      <ul class="feat">${r.feat.map(f=>`<li>${f}</li>`).join("")}</ul>
+      <div class="compare">
+        ${["agoda","booking"].map(o=>`
+        <div class="ota ${o==="agoda"?"ag":"bk"} ${o===best?"best":""}">
+          ${o===best?`<span class="tag">ราคาเริ่มต้นต่ำกว่า</span>`:""}
+          <div class="logo"><i></i>${o==="agoda"?"Agoda":"Booking.com"}</div>
+          <div class="price">${fmt(r[o].price)} <small>/คืน</small></div>
+          <div class="note">${r[o].note}</div>
+          <a class="btn ${o==="agoda"?"ag":"bk"}" data-ota="${o}" ${o==="booking"?`data-room="${r.bookingRoomId}"`:""} target="_blank" rel="noopener">จองผ่าน ${o==="agoda"?"Agoda":"Booking.com"} →</a>
+        </div>`).join("")}
+      </div>
+    </div>
+  </article>`;
+}
+$("#roomList").innerHTML = ROOMS.map(roomHTML).join("");
+document.querySelectorAll(".gal").forEach(g=>{
+  const set=PHOTOS[g.dataset.set], main=g.querySelector(".main"), cnt=g.querySelector(".count"), th=[...g.querySelectorAll(".thumbs img")];
+  const go=i=>{ i=(i+set.length)%set.length; g.dataset.i=i; main.src=set[i].full; cnt.textContent=`${i+1} / ${set.length}`; th.forEach((t,j)=>t.classList.toggle("on",i===j)); th[i].scrollIntoView({block:"nearest",inline:"nearest"}); };
+  g.querySelector(".prev").onclick=()=>go(+g.dataset.i-1);
+  g.querySelector(".next").onclick=()=>go(+g.dataset.i+1);
+  th.forEach(t=>t.onclick=()=>go(+t.dataset.i));
+  main.onclick=()=>openLB(set,+g.dataset.i);
+});
+/* ---------- gallery ---------- */
+const all=[...PHOTOS.general, ...PHOTOS.superior, ...PHOTOS.deluxe];
+$("#grid").innerHTML = PHOTOS.general.map((p,i)=>`<img src="${p.thumb}" data-i="${i}" alt="Pai Loess Resort" loading="lazy">`).join("");
+$("#grid").addEventListener("click",e=>{ if(e.target.tagName==="IMG") openLB(all,+e.target.dataset.i); });
+/* ---------- lightbox ---------- */
+const lb=$("#lb"), lbImg=lb.querySelector("img"), lbC=lb.querySelector(".c"); let lbSet=[], lbI=0;
+function showLB(){ lbImg.src=lbSet[lbI].full; lbC.textContent=`${lbI+1} / ${lbSet.length}`; }
+function openLB(set,i){ lbSet=set; lbI=i; showLB(); lb.classList.add("on"); }
+lb.querySelector(".x").onclick=()=>lb.classList.remove("on");
+lb.querySelector(".l").onclick=()=>{lbI=(lbI-1+lbSet.length)%lbSet.length;showLB();};
+lb.querySelector(".r").onclick=()=>{lbI=(lbI+1)%lbSet.length;showLB();};
+lb.addEventListener("click",e=>{ if(e.target===lb) lb.classList.remove("on"); });
+document.addEventListener("keydown",e=>{ if(!lb.classList.contains("on"))return; if(e.key==="Escape")lb.classList.remove("on"); if(e.key==="ArrowLeft")lb.querySelector(".l").click(); if(e.key==="ArrowRight")lb.querySelector(".r").click(); });
+/* ---------- GPS copy ---------- */
+$("#copyGps").onclick=async()=>{
+  try{ await navigator.clipboard.writeText("19.359928, 98.445125"); toast("คัดลอกพิกัดแล้ว"); }
+  catch{ toast("19.359928, 98.445125"); }
+};
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),1800); }
+refreshLinks();
+</script>
+</body>
+</html>
