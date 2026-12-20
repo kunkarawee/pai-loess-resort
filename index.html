@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+Thai:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
 :root{
   --forest:#1f3b2f; --forest-2:#2d4e3f; --forest-3:#16291f;
@@ -199,6 +201,73 @@ section{padding:110px 0 0}
 .dist li span:last-child{color:var(--muted);text-align:right}
 .warn{font-size:13.5px;background:#fbf5ea;border-left:2px solid var(--gold);color:#6b5531;padding:12px 14px;margin-top:20px;border-radius:0 6px 6px 0}
 
+
+/* nearby */
+.nearT{font-family:var(--serif);font-weight:600;font-size:26px;color:var(--forest);margin:46px 0 18px;display:flex;align-items:center;gap:14px}
+.nearT::after{content:"";flex:1;height:1px;background:var(--line)}
+.near{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.near{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.near{grid-template-columns:minmax(0,1fr)}}
+.place{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.place .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--cream);cursor:zoom-in}
+.place .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.place:hover .ph img{transform:scale(1.04)}
+.place .ph .km{position:absolute;left:12px;bottom:12px;background:rgba(22,41,31,.85);color:#f6efe2;font-size:12.5px;padding:5px 11px;border-radius:999px;backdrop-filter:blur(3px)}
+.place .bd{padding:16px 18px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.place h4{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.35;color:var(--ink)}
+.place .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.place .go{font-size:12.5px;font-weight:600;color:var(--forest);text-decoration:none;border-bottom:1px solid var(--gold-2)}
+.place .cr{font-size:10.5px;color:#9a9f95;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mapimg{position:absolute;inset:0;cursor:pointer}
+.mapimg img{position:absolute;width:256px;height:256px;max-width:none;filter:sepia(.2) saturate(.85)}
+.mapimg .pin{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-100%);color:#b0874a;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.mapimg .pin svg{width:30px;height:30px;fill:#b0874a;stroke:#fff;stroke-width:1.2}
+
+/* explore map */
+.xmap-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--cream);box-shadow:0 22px 50px -38px rgba(31,59,47,.5)}
+#xmap{height:560px;width:100%}
+@media(max-width:700px){#xmap{height:420px}}
+#xmap .leaflet-tile-pane{filter:sepia(.18) saturate(.88) brightness(1.02)}
+.leaflet-container{font-family:var(--sans);background:var(--cream)}
+.xpin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold);border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3);display:grid;place-items:center;transition:transform .2s,background .2s}
+.xpin b{transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;font-family:var(--sans)}
+.xpin.on{background:var(--forest);transform:rotate(-45deg) scale(1.25)}
+.xhome{width:44px;height:44px;border-radius:50%;background:var(--forest);border:3px solid #f0dfbf;box-shadow:0 6px 16px rgba(0,0,0,.35);display:grid;place-items:center;color:#f0dfbf}
+.xhome svg{width:24px;height:24px;stroke:#f0dfbf;fill:none;stroke-width:1.5}
+.leaflet-popup-content-wrapper{border-radius:10px;padding:0;overflow:hidden;box-shadow:0 16px 40px -12px rgba(0,0,0,.4)}
+.leaflet-popup-content{margin:0;width:250px!important}
+.xpop .ph{height:150px;position:relative;overflow:hidden;background:var(--cream)}
+.xpop .ph>img{width:100%;height:100%;object-fit:cover}
+.xpop .bd{padding:12px 14px 12px}
+.xpop .cat{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.xpop h4{font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.3;margin:2px 0 4px;color:var(--ink)}
+.xpop .km{font-size:13px;color:var(--forest);font-weight:600}
+.xpop .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.xpop a.go{font-size:12px;font-weight:600;color:var(--forest);text-decoration:none;border-bottom:1px solid var(--gold-2)}
+.xpop .cr{font-size:9.5px;color:#9a9f95;text-decoration:none;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpop .mapimg img{width:256px!important;height:256px!important}
+.xlist{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:28px;counter-reset:x}
+@media(max-width:760px){.xlist{grid-template-columns:minmax(0,1fr)}}
+.xlist li{display:flex;align-items:center;gap:14px;padding:13px 6px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;border-radius:6px}
+.xlist li:hover,.xlist li.on{background:#f3ecdf}
+.xlist .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:700}
+.xlist li.home .n{background:var(--forest)}
+.xlist .nm{flex:1;min-width:0}
+.xlist .nm b{display:block;font-weight:500;font-size:15.5px;color:var(--ink);line-height:1.35}
+.xlist .nm span{font-size:12px;color:var(--muted)}
+.xlist .d{text-align:right;flex:none}
+.xlist .d b{display:block;font-family:var(--serif);font-weight:600;font-size:19px;color:var(--forest);line-height:1.1}
+.xlist .d span{font-size:11.5px;color:var(--muted)}
+.xnote{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center}
+.hovercard{position:fixed;z-index:90;width:260px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -16px rgba(31,59,47,.55);pointer-events:none;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .18s,transform .18s}
+.hovercard.on{opacity:1;transform:none}
+.hovercard .ph{height:160px;position:relative;overflow:hidden;background:var(--cream)}
+.hovercard .ph>img{width:100%;height:100%;object-fit:cover}
+.hovercard .mapimg img{width:256px!important;height:256px!important}
+.hovercard .bd{padding:11px 14px 12px}
+.hovercard h4{font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.3}
+.hovercard .km{font-size:12.5px;color:var(--forest);font-weight:600;margin-top:2px}
+@media(hover:none){.hovercard{display:none}}
 /* info */
 .info{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media(max-width:900px){.info{grid-template-columns:1fr}}
@@ -275,6 +344,7 @@ html[lang=ko] body{word-break:keep-all}
     <li><a href="#rooms" data-i="navRooms"></a></li>
     <li><a href="#gallery" data-i="navGallery"></a></li>
     <li><a href="#location" data-i="navLoc"></a></li>
+    <li><a href="#explore" data-i="navExplore"></a></li>
     <li><a href="#info" data-i="navInfo"></a></li>
   </ul>
   <div class="right">
@@ -355,11 +425,20 @@ html[lang=ko] body{word-break:keep-all}
         <a class="b b-solid" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=19.359928,98.445125&travelmode=driving"><svg class="ico"><use href="#i-nav"/></svg><span data-i="gmaps"></span></a>
         <a class="b b-line" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=19.359928,98.445125&q=Pai%20Loess%20Resort"><span data-i="apple"></span></a>
       </div>
-      <ul class="dist" id="dist"></ul>
       <div class="warn" data-i="warn"></div>
     </div>
   </div>
+  <h3 class="nearT" data-i="nearT"></h3>
+  <div class="near" id="near"></div>
 </div></section>
+
+<section id="explore"><div class="wrap">
+  <div class="head"><div class="orn"><svg class="ico"><use href="#i-nav"/></svg></div><h2 data-i="exploreT"></h2><p data-i="exploreSub"></p></div>
+  <div class="xmap-wrap"><div id="xmap" aria-label="Pai attractions map"></div></div>
+  <ol class="xlist" id="xlist"></ol>
+  <p class="xnote" data-i="xNote"></p>
+</div></section>
+<div class="hovercard" id="hovercard" aria-hidden="true"></div>
 
 <section id="info"><div class="wrap">
   <div class="head"><div class="orn"><svg class="ico"><use href="#i-leaf"/></svg></div><h2 data-i="infoT"></h2></div>
@@ -422,7 +501,7 @@ th:{
   locT:"เดินทางมาที่พัก", locSub:"กดนำทางด้วย Google Maps ได้ทันที หรือคัดลอกพิกัด GPS ไปใส่แอปที่ใช้อยู่",
   addr:"281 หมู่ 1 ต.แม่ฮี้ อ.ปาย จ.แม่ฮ่องสอน 58130<br>(ฝั่ง Pai Riverside)",
   copy:"คัดลอก GPS", copied:"คัดลอกพิกัดแล้ว", gmaps:"🧭 นำทางด้วย Google Maps", apple:"🍎 เปิดใน Apple Maps",
-  dist:[["ถนนคนเดินปาย","~50 ม. (เดิน 1–2 นาที)"],["แม่น้ำปาย","เดิน 1 นาที"],["วัดกลาง / ตลาดกลางคืน","เดิน ~5 นาที"],["สนามบินปาย","ขับรถ ~10 นาที"],["วัดแม่เย็น / พระใหญ่ปาย","ขับรถ ~10 นาที"]],
+  dist:[["ถนนคนเดินปาย","~50 ม. (เดิน 1–2 นาที)"],["ท่ารถตู้ปาย (รถตู้ไป-กลับเชียงใหม่)","~400 ม. (เดิน ~5–7 นาที)"],["แม่น้ำปาย","เดิน 1 นาที"],["วัดกลาง / ตลาดกลางคืน","เดิน ~5 นาที"],["สนามบินปาย","ขับรถ ~10 นาที"],["วัดแม่เย็น / พระใหญ่ปาย","ขับรถ ~10 นาที"]],
   warn:"⚠️ Deluxe Bungalow กับ Superior Bungalow อยู่คนละโซน ห่างกันประมาณ 250 เมตร เช็กอินที่จุดหลักตามพิกัดนี้ก่อน แล้วพนักงานจะพาไปที่บังกะโล",
   infoT:"ข้อมูลการเข้าพัก",
   timeH:"🕑 เวลาเข้า-ออก", time:["<b>เช็กอิน</b> 14:00–21:30","<b>เช็กเอาต์</b> 07:00–11:00","ฝากกระเป๋าได้","Express check-in/out"],
@@ -458,7 +537,7 @@ en:{
   locT:"Getting here", locSub:"Navigate with Google Maps in one tap, or copy the GPS coordinates into any map app.",
   addr:"281 Moo 1, Mae Hi, Pai, Mae Hong Son 58130<br>(Pai Riverside)",
   copy:"Copy GPS", copied:"GPS copied", gmaps:"🧭 Navigate with Google Maps", apple:"🍎 Open in Apple Maps",
-  dist:[["Pai Walking Street","~50 m (1–2 min walk)"],["Pai River","1 min walk"],["Wat Klang / Night Market","~5 min walk"],["Pai Airport","~10 min drive"],["Wat Mae Yen / Big Buddha","~10 min drive"]],
+  dist:[["Pai Walking Street","~50 m (1–2 min walk)"],["Pai Bus Station (minivans to/from Chiang Mai)","~400 m (5–7 min walk)"],["Pai River","1 min walk"],["Wat Klang / Night Market","~5 min walk"],["Pai Airport","~10 min drive"],["Wat Mae Yen / Big Buddha","~10 min drive"]],
   warn:"⚠️ Deluxe and Superior Bungalows are in different zones, about 250 m apart. Check in at the main point at these coordinates first — staff will take you to your bungalow.",
   infoT:"Good to know",
   timeH:"🕑 Check-in / out", time:["<b>Check-in</b> 14:00–21:30","<b>Check-out</b> 07:00–11:00","Luggage storage","Express check-in/out"],
@@ -494,7 +573,7 @@ zh:{
   locT:"如何到达", locSub:"一键用 Google 地图导航，或复制 GPS 坐标到任意地图应用。",
   addr:"281 Moo 1, Mae Hi, Pai, Mae Hong Son 58130<br>（拜河畔）",
   copy:"复制 GPS", copied:"已复制坐标", gmaps:"🧭 用 Google 地图导航", apple:"🍎 在 Apple 地图中打开",
-  dist:[["拜县步行街","约 50 米（步行 1–2 分钟）"],["拜河","步行 1 分钟"],["Wat Klang / 夜市","步行约 5 分钟"],["拜县机场","车程约 10 分钟"],["湄晏寺 / 拜县大佛","车程约 10 分钟"]],
+  dist:[["拜县步行街","约 50 米（步行 1–2 分钟）"],["拜县汽车站（往返清迈的小巴）","约 400 米（步行 5–7 分钟）"],["拜河","步行 1 分钟"],["Wat Klang / 夜市","步行约 5 分钟"],["拜县机场","车程约 10 分钟"],["湄晏寺 / 拜县大佛","车程约 10 分钟"]],
   warn:"⚠️ 豪华小屋（Deluxe）与高级小屋（Superior）位于不同区域，相距约 250 米。请先到此坐标的主接待处办理入住，工作人员会带您前往小屋。",
   infoT:"入住须知",
   timeH:"🕑 入住 / 退房", time:["<b>入住</b> 14:00–21:30","<b>退房</b> 07:00–11:00","可寄存行李","快速入住/退房"],
@@ -530,7 +609,7 @@ ja:{
   locT:"アクセス", locSub:"Google マップでワンタップ案内、または GPS 座標をコピーしてお好きな地図アプリへ。",
   addr:"281 Moo 1, Mae Hi, Pai, Mae Hong Son 58130<br>（パーイ川沿い）",
   copy:"GPS をコピー", copied:"座標をコピーしました", gmaps:"🧭 Google マップで案内", apple:"🍎 Apple マップで開く",
-  dist:[["パーイ・ウォーキングストリート","約 50m（徒歩 1〜2 分）"],["パーイ川","徒歩 1 分"],["ワット・クラン / ナイトマーケット","徒歩約 5 分"],["パーイ空港","車で約 10 分"],["ワット・メーイェン / 大仏","車で約 10 分"]],
+  dist:[["パーイ・ウォーキングストリート","約 50m（徒歩 1〜2 分）"],["パーイ・バスターミナル（チェンマイ行きミニバン）","約 400m（徒歩 5〜7 分）"],["パーイ川","徒歩 1 分"],["ワット・クラン / ナイトマーケット","徒歩約 5 分"],["パーイ空港","車で約 10 分"],["ワット・メーイェン / 大仏","車で約 10 分"]],
   warn:"⚠️ デラックスバンガローとスーペリアバンガローは別エリアで、約 250m 離れています。まずこの座標のメイン受付でチェックインしてください。スタッフがバンガローまでご案内します。",
   infoT:"ご宿泊案内",
   timeH:"🕑 チェックイン / アウト", time:["<b>チェックイン</b> 14:00–21:30","<b>チェックアウト</b> 07:00–11:00","荷物預かりあり","エクスプレス・チェックイン/アウト"],
@@ -566,7 +645,7 @@ ko:{
   locT:"찾아오는 길", locSub:"Google 지도로 바로 길 안내를 받거나 GPS 좌표를 복사해 원하는 지도 앱에 붙여 넣으세요.",
   addr:"281 Moo 1, Mae Hi, Pai, Mae Hong Son 58130<br>(빠이 강변)",
   copy:"GPS 복사", copied:"좌표를 복사했습니다", gmaps:"🧭 Google 지도로 길 안내", apple:"🍎 Apple 지도에서 열기",
-  dist:[["빠이 워킹 스트리트","약 50m (도보 1–2분)"],["빠이 강","도보 1분"],["왓 끄랑 / 야시장","도보 약 5분"],["빠이 공항","차로 약 10분"],["왓 매옌 / 빠이 대불","차로 약 10분"]],
+  dist:[["빠이 워킹 스트리트","약 50m (도보 1–2분)"],["빠이 버스 터미널 (치앙마이 왕복 미니밴)","약 400m (도보 5–7분)"],["빠이 강","도보 1분"],["왓 끄랑 / 야시장","도보 약 5분"],["빠이 공항","차로 약 10분"],["왓 매옌 / 빠이 대불","차로 약 10분"]],
   warn:"⚠️ 디럭스 방갈로와 슈페리어 방갈로는 서로 다른 구역에 있으며 약 250m 떨어져 있습니다. 먼저 이 좌표의 메인 리셉션에서 체크인하시면 직원이 방갈로까지 안내해 드립니다.",
   infoT:"이용 안내",
   timeH:"🕑 체크인 / 체크아웃", time:["<b>체크인</b> 14:00–21:30","<b>체크아웃</b> 07:00–11:00","짐 보관 가능","익스프레스 체크인/아웃"],
@@ -589,31 +668,31 @@ ko:{
 
 /* ---- cozy-theme strings ---- */
 const X = {
-th:{heroA:"พักใจช้าๆ", heroB:"ริมแม่น้ำปาย", heroSub:"บังกะโลกลางสวน วิวภูเขา ห่างถนนคนเดินเพียง 50 เมตร",
+th:{navExplore:"ที่เที่ยว", exploreT:"เที่ยวรอบปาย", exploreSub:"สถานที่ยอดฮิตพร้อมระยะทางขับรถจากรีสอร์ต · กดหมุดบนแผนที่ หรือชี้ที่ชื่อเพื่อดูรูป", xNote:"* ระยะทางและเวลาขับรถโดยประมาณจากรีสอร์ต คำนวณตามเส้นทางถนนจาก OpenStreetMap ทางขึ้นเขาอาจใช้เวลามากกว่านี้", xHome:"Pai Loess Resort · ที่พักของคุณ", xStart:"จุดเริ่มต้น", nearT:"สถานที่ใกล้ที่พัก", navTo:"นำทาง", photoBy:"ภาพ", heroA:"พักใจช้าๆ", heroB:"ริมแม่น้ำปาย", heroSub:"บังกะโลกลางสวน วิวภูเขา ห่างถนนคนเดินเพียง 50 เมตร",
   btnRooms:"ดูห้องพัก", btnMap:"ดูเส้นทาง", navCta:"จองห้องพัก", checkAvail:"เช็กราคา", rAg:"Agoda · 843 รีวิว", rBk:"Booking.com · 391 รีวิว",
   roomsT:"ห้องพักของเรา",
   moreT:"มากกว่าที่พัก", moreP:"รีสอร์ตเล็กๆ ริมแม่น้ำปาย ให้คุณได้พักผ่อนช้าๆ ท่ามกลางสวนและภูเขา แต่ยังเดินถึงทุกอย่างในเมือง", btnGallery:"ดูรูปทั้งหมด",
   notesT:"เสียงจากแขก", notesSub:"รีวิวจริงจากแขกที่จองผ่าน Agoda · คะแนนรวม 8.8 จาก 843 รีวิว", noteBy:"แขกที่จองผ่าน Agoda", noteTags:["ทำเล","เจ้าของที่พัก","อาหารเช้า","ความสะอาด","ความคุ้มค่า"],
   footCta:"จองห้องพักที่ Pai Loess", fExplore:"สำรวจ", fBook:"ช่องทางจอง", fLoc:"ที่ตั้ง"},
-en:{heroA:"Slow Days", heroB:"by the Pai River", heroSub:"Garden bungalows with mountain views — just 50 m from Walking Street.",
+en:{navExplore:"Explore", exploreT:"Explore Pai", exploreSub:"Top spots with driving distance from the resort · tap a pin or hover a name to see photos", xNote:"* Approximate road distance and drive time from the resort (OpenStreetMap routing). Mountain roads may take longer.", xHome:"Pai Loess Resort · your stay", xStart:"Start here", nearT:"Nearby", navTo:"Directions", photoBy:"Photo", heroA:"Slow Days", heroB:"by the Pai River", heroSub:"Garden bungalows with mountain views — just 50 m from Walking Street.",
   btnRooms:"Explore Rooms", btnMap:"Get Directions", navCta:"Book Your Stay", checkAvail:"Check Prices", rAg:"Agoda · 843 reviews", rBk:"Booking.com · 391 reviews",
   roomsT:"Rooms & Bungalows",
   moreT:"More Than a Stay", moreP:"A small riverside resort where you can slow down among gardens and mountains — yet still walk to everything in town.", btnGallery:"View Gallery",
   notesT:"Guest Notes", notesSub:"Real reviews from guests who booked on Agoda · rated 8.8 from 843 reviews", noteBy:"Agoda guest", noteTags:["Location","Hosts","Breakfast","Cleanliness","Value"],
   footCta:"Book your stay at Pai Loess", fExplore:"Explore", fBook:"Book on", fLoc:"Location"},
-zh:{heroA:"慢下来", heroB:"在拜河畔", heroSub:"花园独栋小屋，坐拥山景，距步行街仅 50 米。",
+zh:{navExplore:"景点", exploreT:"畅游拜县", exploreSub:"热门景点及从度假村出发的车程 · 点击地图图钉或将鼠标悬停在名称上查看照片", xNote:"* 从度假村出发的大致道路距离和车程（基于 OpenStreetMap 路线），山路可能需要更长时间。", xHome:"Pai Loess Resort · 您的住所", xStart:"出发点", nearT:"周边", navTo:"导航", photoBy:"图片", heroA:"慢下来", heroB:"在拜河畔", heroSub:"花园独栋小屋，坐拥山景，距步行街仅 50 米。",
   btnRooms:"浏览客房", btnMap:"查看路线", navCta:"立即预订", checkAvail:"查看价格", rAg:"Agoda · 843 条评价", rBk:"Booking.com · 391 条评价",
   roomsT:"客房与小屋",
   moreT:"不止是住宿", moreP:"一座小巧的河畔度假村，让您在花园与群山间放慢脚步，同时步行即可到达镇上各处。", btnGallery:"查看相册",
   notesT:"住客心声", notesSub:"来自 Agoda 真实住客的评价 · 843 条评价，综合 8.8 分", noteBy:"Agoda 住客", noteTags:["位置","主人","早餐","清洁","性价比"],
   footCta:"预订 Pai Loess", fExplore:"浏览", fBook:"预订渠道", fLoc:"位置"},
-ja:{heroA:"ゆっくり流れる時間を", heroB:"パーイ川のほとりで", heroSub:"山を望む庭園のバンガロー。ウォーキングストリートまでわずか 50m。",
+ja:{navExplore:"観光", exploreT:"パーイ観光", exploreSub:"人気スポットとリゾートからの車での距離 · ピンをタップ、または名前にカーソルを合わせると写真が表示されます", xNote:"* リゾートからのおおよその道路距離と所要時間（OpenStreetMap のルート計算）。山道はさらに時間がかかる場合があります。", xHome:"Pai Loess Resort · ご宿泊先", xStart:"出発地", nearT:"周辺スポット", navTo:"ルート", photoBy:"写真", heroA:"ゆっくり流れる時間を", heroB:"パーイ川のほとりで", heroSub:"山を望む庭園のバンガロー。ウォーキングストリートまでわずか 50m。",
   btnRooms:"客室を見る", btnMap:"アクセス", navCta:"予約する", checkAvail:"料金を見る", rAg:"Agoda · クチコミ 843 件", rBk:"Booking.com · クチコミ 391 件",
   roomsT:"客室とバンガロー",
   moreT:"滞在以上のひととき", moreP:"庭園と山々に囲まれてゆっくり過ごせる、川沿いの小さなリゾート。それでいて街のどこへでも歩いて行けます。", btnGallery:"ギャラリーを見る",
   notesT:"ゲストの声", notesSub:"Agoda で予約したゲストの実際のクチコミ · 843 件・総合 8.8", noteBy:"Agoda 宿泊ゲスト", noteTags:["立地","ホスト","朝食","清潔さ","コスパ"],
   footCta:"Pai Loess のご予約", fExplore:"メニュー", fBook:"予約サイト", fLoc:"所在地"},
-ko:{heroA:"느리게 머무는 시간", heroB:"빠이 강가에서", heroSub:"산이 보이는 정원 속 방갈로, 워킹 스트리트까지 단 50m.",
+ko:{navExplore:"여행지", exploreT:"빠이 여행지", exploreSub:"인기 명소와 리조트에서의 차량 거리 · 지도 핀을 누르거나 이름에 마우스를 올리면 사진이 보입니다", xNote:"* 리조트에서의 대략적인 도로 거리와 운전 시간(OpenStreetMap 경로 기준). 산길은 더 오래 걸릴 수 있습니다.", xHome:"Pai Loess Resort · 숙소", xStart:"출발지", nearT:"주변 명소", navTo:"길찾기", photoBy:"사진", heroA:"느리게 머무는 시간", heroB:"빠이 강가에서", heroSub:"산이 보이는 정원 속 방갈로, 워킹 스트리트까지 단 50m.",
   btnRooms:"객실 보기", btnMap:"오시는 길", navCta:"예약하기", checkAvail:"가격 보기", rAg:"Agoda · 리뷰 843개", rBk:"Booking.com · 리뷰 391개",
   roomsT:"객실 & 방갈로",
   moreT:"머무는 것 그 이상", moreP:"정원과 산에 둘러싸여 느긋하게 쉴 수 있는 작은 강변 리조트. 그러면서도 시내 어디든 걸어서 갈 수 있습니다.", btnGallery:"갤러리 보기",
@@ -723,7 +802,6 @@ function applyLang(code){
   const icons=["pin","leaf","cup","heart"];
   $("#moreList").innerHTML = tr.why.map(([,h,p],i)=>`<li><span class="ic">${svg(icons[i])}</span><div><b>${h}</b><span>${p}</span></div></li>`).join("");
   $("#track").innerHTML = QUOTES.map((q,i)=>`<article class="gnote"><div class="q">“</div><blockquote>${q}</blockquote><footer><span class="av">${svg("user")}</span><span class="who"><b>${tr.noteBy}</b><span>★ ${tr.noteTags[i]}</span></span></footer></article>`).join("");
-  $("#dist").innerHTML = tr.dist.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join("");
   $("#timeL").innerHTML = tr.time.map(x=>`<li>${x}</li>`).join("");
   $("#facL").innerHTML  = tr.fac.map(x=>`<li>${x}</li>`).join("");
   $("#polL").innerHTML  = tr.pol.map(x=>`<li>${x}</li>`).join("");
@@ -732,6 +810,8 @@ function applyLang(code){
   $("#langCur").textContent = l.short;
   $("#langList").innerHTML = LANGS.map(x=>`<li><button type="button" role="menuitem" data-lang="${x.code}" aria-current="${x.code===LANG}"><span>${x.label}</span><small>${x.short}</small></button></li>`).join("");
   renderRooms();
+  if(typeof renderNear==="function" && document.getElementById("near")) renderNear();
+  if(typeof renderExplore==="function" && document.getElementById("xlist")) renderExplore();
   refreshLinks();
   try{ localStorage.setItem("pl_lang", LANG); }catch(e){}
   try{ const u=new URL(location.href); u.searchParams.set("lang",LANG); history.replaceState(null,"",u); }catch(e){}
@@ -747,6 +827,136 @@ const langBox=$("#lang"), langBtn=$("#langBtn");
 langBtn.onclick=e=>{ e.stopPropagation(); const o=langBox.classList.toggle("open"); langBtn.setAttribute("aria-expanded",o); };
 $("#langList").addEventListener("click",e=>{ const b=e.target.closest("[data-lang]"); if(!b) return; applyLang(b.dataset.lang); langBox.classList.remove("open"); langBtn.setAttribute("aria-expanded","false"); });
 document.addEventListener("click",e=>{ if(!langBox.contains(e.target)){ langBox.classList.remove("open"); langBtn.setAttribute("aria-expanded","false"); } });
+
+
+/* Nearby places — photos from Wikimedia Commons (credited), resort photo, or OSM map */
+const WM = p => ({full:`https://thumb.wikimedia.org/wikipedia/commons/thumb/${p}/960px-${p.split("/").pop()}`, thumb:`https://thumb.wikimedia.org/wikipedia/commons/thumb/${p}/500px-${p.split("/").pop()}`});
+const NEAR = [
+  {i:0, ...WM("5/52/Pai_Walking_Street_4.jpg"), by:"Christophe95 · CC BY-SA 4.0", src:"https://commons.wikimedia.org/wiki/File:Pai_Walking_Street_4.jpg", go:"https://www.google.com/maps/search/?api=1&query=Pai+Walking+Street"},
+  {i:1, map:[19.3600470,98.4419136], by:"© OpenStreetMap", src:"https://www.openstreetmap.org/?mlat=19.36005&mlon=98.44191#map=18/19.36005/98.44191", go:"https://www.google.com/maps/dir/?api=1&origin=19.3600470,98.4419136&destination=19.359928,98.445125&travelmode=walking"},
+  {i:2, full:PHOTOS.general[20].full, thumb:PHOTOS.general[20].thumb, by:"Pai Loess Resort", src:"", go:"https://www.google.com/maps/search/?api=1&query=19.359928,98.445125"},
+  {i:3, ...WM("2/22/Wat_Klang_Pai_2.jpg"), by:"Christophe95 · CC BY-SA 4.0", src:"https://commons.wikimedia.org/wiki/File:Wat_Klang_Pai_2.jpg", go:"https://www.google.com/maps/search/?api=1&query=Wat+Klang+Pai"},
+  {i:4, ...WM("4/42/Pai_Airport_%2C_%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B8%9A%E0%B8%B4%E0%B8%99%E0%B8%9B%E0%B8%B2%E0%B8%A2%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%9D%E0%B8%99_-_panoramio.jpg"), by:"::::=UT=:::: · CC BY-SA 3.0", src:"https://commons.wikimedia.org/wiki/File:Pai_Airport_,_%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B8%9A%E0%B8%B4%E0%B8%99%E0%B8%9B%E0%B8%B2%E0%B8%A2%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%9D%E0%B8%99_-_panoramio.jpg", go:"https://www.google.com/maps/search/?api=1&query=Pai+Airport"},
+  {i:5, ...WM("d/d0/Pai_Big_Buddha_1.jpg"), by:"Christophe95 · CC BY-SA 4.0", src:"https://commons.wikimedia.org/wiki/File:Pai_Big_Buddha_1.jpg", go:"https://www.google.com/maps/search/?api=1&query=Wat+Phra+That+Mae+Yen+Pai"}
+];
+function mapMosaic(lat,lon,z){
+  const n=2**z, x=(lon+180)/360*n, r=lat*Math.PI/180, y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n;
+  const tx=Math.floor(x), ty=Math.floor(y), px=(x-tx)*256, py=(y-ty)*256; let s="";
+  for(let dx=-1;dx<=1;dx++) for(let dy=-1;dy<=1;dy++)
+    s+=`<img src="https://tile.openstreetmap.org/${z}/${tx+dx}/${ty+dy}.png" alt="" loading="lazy" style="left:calc(50% + ${dx*256-px}px);top:calc(50% + ${dy*256-py}px)">`;
+  return `<div class="mapimg">${s}<span class="pin"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></span></div>`;
+}
+const NEAR_PHOTOS = NEAR.filter(p=>!p.map);
+function renderNear(){
+  const tr=t();
+  $("#near").innerHTML = NEAR.map(p=>{
+    const [name,dist]=tr.dist[p.i]||["",""];
+    const ph = p.map ? mapMosaic(p.map[0],p.map[1],17) : `<img src="${p.thumb}" alt="${name}" loading="lazy">`;
+    const cr = p.src ? `<a class="cr" href="${p.src}" target="_blank" rel="noopener">${tr.photoBy}: ${p.by}</a>` : `<span class="cr">${tr.photoBy}: ${p.by}</span>`;
+    return `<article class="place"><div class="ph" data-near="${p.i}">${ph}<span class="km">${dist}</span></div><div class="bd"><h4>${name}</h4><div class="row"><a class="go" href="${p.go}" target="_blank" rel="noopener">${tr.navTo} →</a>${cr}</div></div></article>`;
+  }).join("");
+}
+$("#near").addEventListener("click",e=>{
+  const ph=e.target.closest("[data-near]"); if(!ph) return;
+  const p=NEAR.find(x=>x.i==ph.dataset.near);
+  if(p.map){ window.open(p.src,"_blank","noopener"); return; }
+  openLB(NEAR_PHOTOS, NEAR_PHOTOS.indexOf(p));
+});
+
+
+/* ---------- Explore Pai: attractions map ---------- */
+const XFMT = {th:(k,m)=>`${k} กม. · ขับรถ ~${m} นาที`, en:(k,m)=>`${k} km · ~${m} min drive`, zh:(k,m)=>`${k} 公里 · 车程约 ${m} 分钟`, ja:(k,m)=>`${k} km · 車で約 ${m} 分`, ko:(k,m)=>`${k}km · 차로 약 ${m}분`};
+const XKM = {th:"กม.", en:"km", zh:"公里", ja:"km", ko:"km"};
+const XMIN = {th:m=>`~${m} นาที`, en:m=>`~${m} min`, zh:m=>`约 ${m} 分钟`, ja:m=>`約 ${m} 分`, ko:m=>`약 ${m}분`};
+const XCAT = {
+  view:{th:"จุดชมวิว",en:"Viewpoint",zh:"观景点",ja:"展望スポット",ko:"전망 명소"},
+  hot:{th:"บ่อน้ำร้อน",en:"Hot spring",zh:"温泉",ja:"温泉",ko:"온천"},
+  fall:{th:"น้ำตก",en:"Waterfall",zh:"瀑布",ja:"滝",ko:"폭포"},
+  temple:{th:"วัด",en:"Temple",zh:"寺庙",ja:"寺院",ko:"사원"},
+  culture:{th:"วัฒนธรรม",en:"Culture",zh:"文化",ja:"文化",ko:"문화"},
+  nature:{th:"ธรรมชาติ",en:"Nature",zh:"自然",ja:"自然",ko:"자연"},
+  landmark:{th:"แลนด์มาร์ก",en:"Landmark",zh:"地标",ja:"名所",ko:"명소"},
+  cafe:{th:"คาเฟ่",en:"Café",zh:"咖啡馆",ja:"カフェ",ko:"카페"}
+};
+const XWM = (p,by) => ({src:`https://thumb.wikimedia.org/wikipedia/commons/thumb/${p}/500px-${p.split("/").pop()}`, by, page:`https://commons.wikimedia.org/wiki/File:${p.split("/").pop()}`});
+const XP = [
+  {k:"chaokha",  ll:[19.364378,98.449618], km:1.1,  min:2,  cat:"view", ph:null,
+   n:{th:"ปายเจ้าขา",en:"Pai Chao Kha",zh:"Pai Chao Kha（拜县 Chao Kha）",ja:"パーイ・チャオカー",ko:"빠이 짜오카"}},
+  {k:"buddha",   ll:[19.349955,98.454427], km:2.4,  min:5,  cat:"temple", ph:XWM("d/d0/Pai_Big_Buddha_1.jpg","Christophe95 · CC BY-SA 4.0"),
+   n:{th:"พระใหญ่ วัดพระธาตุแม่เย็น",en:"Big Buddha (Wat Phra That Mae Yen)",zh:"拜县大佛（湄晏寺）",ja:"白い大仏（ワット・プラタート・メーイェン）",ko:"빠이 대불 (왓 프라탓 매옌)"}},
+  {k:"coffeelove",ll:[19.33856,98.433295], km:4.4,  min:6,  cat:"cafe", ph:null,
+   n:{th:"คอฟฟี่ อิน เลิฟ",en:"Coffee in Love",zh:"Coffee in Love 咖啡馆",ja:"コーヒー・イン・ラブ",ko:"커피 인 러브"}},
+  {k:"twohuts",  ll:[19.321932,98.455476], km:5.6,  min:9,  cat:"view", ph:null,
+   n:{th:"Two Huts (คาเฟ่จุดชมวิว)",en:"Two Huts Viewpoint Café",zh:"Two Huts 观景咖啡馆",ja:"Two Huts ビューポイントカフェ",ko:"Two Huts 전망대 카페"}},
+  {k:"santichon",ll:[19.370985,98.402634], km:6.4,  min:11, cat:"culture", ph:XWM("6/68/Bridge_in_Santichon_Village.jpg","WalkOnWater93 · CC BY-SA 4.0"),
+   n:{th:"หมู่บ้านสันติชล (หมู่บ้านจีนยูนนาน)",en:"Santichon Village (Yunnanese Chinese village)",zh:"圣地村（云南华人村）",ja:"サンティチョン村（雲南中国人村）",ko:"산띠촌 마을 (윈난 중국인 마을)"}},
+  {k:"yunlai",   ll:[19.368926,98.395546], km:7.8,  min:14, cat:"view", ph:XWM("3/3e/Yun_Lai_Viewpoint%2C_Pai_%2823818754372%29.jpg","Visions of Domino · CC BY 2.0"),
+   n:{th:"จุดชมวิวหยุนไหล",en:"Yun Lai Viewpoint",zh:"云来观景台",ja:"ユンライ展望台",ko:"윤라이 전망대"}},
+  {k:"landsplit",ll:[19.321426,98.423445], km:8.0,  min:11, cat:"nature", ph:null,
+   n:{th:"แผ่นดินแยก (The Land Split)",en:"The Land Split",zh:"地裂奇观（The Land Split）",ja:"ランドスプリット（地割れ）",ko:"랜드 스플릿 (땅 갈라짐)"}},
+  {k:"thapai",   ll:[19.307411,98.475983], km:8.4,  min:15, cat:"hot", ph:null,
+   n:{th:"บ่อน้ำร้อนท่าปาย",en:"Tha Pai Hot Spring",zh:"塔拜温泉",ja:"ターパーイ温泉",ko:"타빠이 온천"}},
+  {k:"canyon",   ll:[19.303178,98.450647], km:9.5,  min:12, cat:"nature", ph:XWM("1/10/Pai_Canyon_3.jpg","Christophe95 · CC BY-SA 4.0"),
+   n:{th:"ปายแคนยอน (กองแลน)",en:"Pai Canyon (Kong Lan)",zh:"拜县峡谷",ja:"パーイ・キャニオン",ko:"빠이 캐니언"}},
+  {k:"mopaeng",  ll:[19.379006,98.375456], km:10.3, min:18, cat:"fall", ph:XWM("e/e8/Mo_Paeng_Waterfall_2.jpg","Christophe95 · CC BY-SA 4.0"),
+   n:{th:"น้ำตกหมอแปง",en:"Mo Paeng Waterfall",zh:"莫平瀑布",ja:"モーペン滝",ko:"모팽 폭포"}},
+  {k:"memorial", ll:[19.297878,98.464819], km:11.2, min:14, cat:"landmark", ph:null,
+   n:{th:"สะพานประวัติศาสตร์ท่าปาย",en:"WWII Memorial Bridge",zh:"二战纪念桥",ja:"第二次世界大戦記念橋",ko:"2차 세계대전 기념 다리"}},
+  {k:"bamboo",   ll:[19.322137,98.394421], km:12.2, min:18, cat:"landmark", ph:XWM("d/d4/Rice_paddy_in_Thailand_%28Boon_Kho_Ku_Sui_Bridge%29.jpg","Eerin25 · CC0"),
+   n:{th:"สะพานไม้ไผ่บุญโขกู้โส",en:"Boon Ko Ku So Bamboo Bridge",zh:"功德竹桥（Boon Ko Ku So）",ja:"竹の橋（ブン・コー・クー・ソー）",ko:"분코쿠소 대나무 다리"}},
+  {k:"saingam",  ll:[19.459227,98.380969], km:18.1, min:26, cat:"hot", ph:XWM("6/62/Sai_Ngam_Hot_Spring_1.jpg","Christophe95 · CC BY-SA 4.0"),
+   n:{th:"บ่อน้ำร้อนไทรงาม",en:"Sai Ngam Hot Spring",zh:"赛岸温泉（Sai Ngam）",ja:"サイガム温泉",ko:"사이응암 온천"}}
+];
+const XHOME = [19.359928,98.445125];
+const xGo = p => `https://www.google.com/maps/dir/?api=1&origin=${XHOME[0]},${XHOME[1]}&destination=${p.ll[0]},${p.ll[1]}&travelmode=driving`;
+const xPhoto = p => p.ph ? `<img src="${p.ph.src}" alt="" loading="lazy">` : mapMosaic(p.ll[0],p.ll[1],16);
+const xCredit = (p,tr) => p.ph ? `<a class="cr" href="${p.ph.page}" target="_blank" rel="noopener">${tr.photoBy}: ${p.ph.by}</a>` : `<span class="cr">${tr.photoBy}: © OpenStreetMap</span>`;
+const xKmLine = p => XFMT[LANG](p.km, p.min);
+let XMAP=null, XMARK={}, XLINE=null;
+function xPopupHTML(p){ const tr=t(); return `<div class="xpop"><div class="ph">${xPhoto(p)}</div><div class="bd"><div class="cat">${XCAT[p.cat][LANG]}</div><h4>${p.n[LANG]}</h4><div class="km">🚗 ${xKmLine(p)}</div><div class="row"><a class="go" href="${xGo(p)}" target="_blank" rel="noopener">${tr.navTo} →</a>${xCredit(p,tr)}</div></div></div>`; }
+function xHighlight(p,on){
+  const el=XMARK[p.k]&&XMARK[p.k].getElement(); if(el){ const pin=el.querySelector(".xpin"); pin&&pin.classList.toggle("on",on); el.style.zIndex = on? 1000 : ""; }
+  document.querySelectorAll(`.xlist li[data-k="${p.k}"]`).forEach(li=>li.classList.toggle("on",on));
+  if(XMAP){ if(XLINE){ XMAP.removeLayer(XLINE); XLINE=null; } if(on) XLINE=window.L.polyline([XHOME,p.ll],{color:"#b0874a",weight:2,dashArray:"6 6",opacity:.9}).addTo(XMAP); }
+}
+function initXMap(){
+  if(XMAP || typeof window.L==="undefined" || !document.getElementById("xmap")) return;
+  XMAP=window.L.map("xmap",{zoomSnap:0.25, zoomDelta:0.5, scrollWheelZoom:false, dragging:!window.L.Browser.mobile, tap:true, zoomControl:true}).setView([19.345,98.43],12);
+  window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(XMAP);
+  window.L.marker(XHOME,{icon:window.L.divIcon({className:"",html:`<div class="xhome"><svg viewBox="0 0 40 40"><use href="#i-palm"/></svg></div>`,iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:2000}).addTo(XMAP).bindTooltip("Pai Loess Resort",{direction:"top",offset:[0,-22]});
+  XP.forEach((p,i)=>{
+    const m=window.L.marker(p.ll,{icon:window.L.divIcon({className:"",html:`<div class="xpin"><b>${i+1}</b></div>`,iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-30]})}).addTo(XMAP);
+    m.bindPopup(()=>xPopupHTML(p),{maxWidth:260,minWidth:250});
+    m.on("mouseover",()=>xHighlight(p,true)); m.on("mouseout",()=>xHighlight(p,false));
+    m.on("popupopen",()=>xHighlight(p,true)); m.on("popupclose",()=>xHighlight(p,false));
+    XMARK[p.k]=m;
+  });
+  const fit=()=>{ XMAP.invalidateSize(); XMAP.fitBounds(window.L.latLngBounds([XHOME,...XP.map(p=>p.ll)]),{padding:[28,28]}); };
+  fit(); setTimeout(fit,300); window.addEventListener("resize",()=>XMAP.invalidateSize());
+}
+function renderExplore(){
+  const tr=t();
+  $("#xlist").innerHTML = `<li class="home" data-k="home"><span class="n">★</span><span class="nm"><b>${tr.xHome}</b><span>${tr.xStart}</span></span><span class="d"><b>0</b><span>${XKM[LANG]}</span></span></li>` +
+    XP.map((p,i)=>`<li data-k="${p.k}"><span class="n">${i+1}</span><span class="nm"><b>${p.n[LANG]}</b><span>${XCAT[p.cat][LANG]}</span></span><span class="d"><b>${p.km}</b><span>${XKM[LANG]} · ${XMIN[LANG](p.min)}</span></span></li>`).join("");
+  if(XMAP){ XP.forEach(p=>{ const m=XMARK[p.k]; if(m&&m.isPopupOpen()) m.setPopupContent(xPopupHTML(p)); }); }
+}
+const hc=$("#hovercard");
+function hcShow(p,e){ hc.innerHTML=`<div class="ph">${xPhoto(p)}</div><div class="bd"><h4>${p.n[LANG]}</h4><div class="km">🚗 ${xKmLine(p)}</div></div>`; hc.classList.add("on"); hcMove(e); }
+function hcMove(e){ const w=260,hgt=hc.offsetHeight||230; let x=e.clientX+18, y=e.clientY-hgt/2; if(x+w>innerWidth-10) x=e.clientX-w-18; y=Math.max(10,Math.min(y,innerHeight-hgt-10)); hc.style.left=x+"px"; hc.style.top=y+"px"; }
+function hcHide(){ hc.classList.remove("on"); }
+const xl=$("#xlist");
+xl.addEventListener("mouseover",e=>{ const li=e.target.closest("li[data-k]"); if(!li||li.contains(e.relatedTarget)) return; const p=XP.find(x=>x.k===li.dataset.k); if(!p) return; hcShow(p,e); xHighlight(p,true); });
+xl.addEventListener("mousemove",e=>{ if(hc.classList.contains("on")) hcMove(e); });
+xl.addEventListener("mouseout",e=>{ const li=e.target.closest("li[data-k]"); if(!li||li.contains(e.relatedTarget)) return; const p=XP.find(x=>x.k===li.dataset.k); hcHide(); if(p) xHighlight(p,false); });
+xl.addEventListener("click",e=>{ const li=e.target.closest("li[data-k]"); if(!li) return; hcHide();
+  if(!XMAP) return; document.getElementById("xmap").scrollIntoView({behavior:"smooth",block:"center"});
+  if(li.dataset.k==="home"){ XMAP.flyTo(XHOME,14,{duration:.8}); return; }
+  const p=XP.find(x=>x.k===li.dataset.k); XMAP.flyTo(p.ll,14,{duration:.8}); setTimeout(()=>XMARK[p.k].openPopup(),850); });
+(function bootX(){
+  const start=()=>{ if(typeof window.L!=="undefined"){ initXMap(); return; } let n=0; const iv=setInterval(()=>{ if(typeof window.L!=="undefined"||++n>80){ clearInterval(iv); initXMap(); } },150); };
+  const el=document.getElementById("xmap");
+  if(el && "IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); start(); } },{rootMargin:"300px"}); io.observe(el); } else start();
+})();
 
 /* ---------- collage, notes, gallery ---------- */
 $("#collage").innerHTML = COLLAGE.map((p,i)=>`<img src="${p.full}" data-n="${i}" alt="Pai Loess Resort" loading="lazy">`).join("");
